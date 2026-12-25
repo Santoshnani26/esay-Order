@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --bg-newsprint: #FAF6F0;
+    --bg-ticket: #F3EDE2;
+    --ink-primary: #1C1917;
+    --ink-muted: #6B6259;
+    --border-hairline: #DDD4C7;
+    --accent-terracotta: #C84B31;
+  }
+
+  body {
+    background-color: var(--bg-newsprint);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-ledger {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}

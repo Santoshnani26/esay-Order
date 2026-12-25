@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: node
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: sh -c "npx prisma db push && npx tsx prisma/seed.ts && npm start"
+    disk:
+      name: twiggy-data
+      mountPath: /opt/render/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: file:/opt/render/data/dev.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
